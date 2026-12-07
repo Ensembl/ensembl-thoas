@@ -213,6 +213,10 @@ class XrefResolver:
         # Work on a copy so we don't mutate the caller's value
         acc = xref_acc_id
 
+        # GeneCards treats bare numbers as internal IDs, so qualify HGNC IDs.
+        if id_org_ns_prefix == "genecards" and re.fullmatch(r"[0-9]+", acc):
+            acc = f"HGNC:{acc}"
+
         # EA-1188:
         # Some URL patterns already include the namespace prefix (e.g. "MGI:{$id}").
         # If the accession ALSO starts with that prefix ("MGI:12345"),
