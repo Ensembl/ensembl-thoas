@@ -71,6 +71,30 @@ def test_crossref_url(resolver):
     assert response == "ftp://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_357.xml"
 
 
+@pytest.mark.parametrize(
+    "accession, expected_id",
+    [
+        ("1101", "HGNC:1101"),
+        ("HGNC:1101", "HGNC:1101"),
+        ("BRCA2", "BRCA2"),
+    ],
+)
+def test_genecards_hgnc_urls(resolver, accession, expected_id):
+    # Use the live registry's URL format without relying on a network request.
+    resolver.id_org_indexed["genecards"] = {
+        "resources": [
+            {
+                "official": True,
+                "urlPattern": "https://www.genecards.org/card/{$id}",
+            }
+        ]
+    }
+
+    assert resolver.find_url_using_ens_xref_db_name(accession, "GeneCards") == (
+        f"https://www.genecards.org/card/{expected_id}"
+    )
+
+
 def test_identifier_resolution(resolver):
     """
     Verify data being loaded from file, and resolves Ensembl xref dbnames
