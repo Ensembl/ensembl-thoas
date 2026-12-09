@@ -386,7 +386,7 @@
       "ensembl_db_name": "EPD"
     },
     {
-      "db_name": "ExpressionAtlas",
+      "db_name": "gxa.gene",
       "id_namespace": "gxa.gene",
       "feature_type": "gene"
     },
