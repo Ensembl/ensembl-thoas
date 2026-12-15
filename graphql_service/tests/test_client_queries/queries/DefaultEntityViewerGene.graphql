@@ -118,6 +118,9 @@ query DefaultEntityViewerGene {
         gencode_basic {
           label
         }
+        gencode_primary {
+          label
+        }
       }
     }
   }

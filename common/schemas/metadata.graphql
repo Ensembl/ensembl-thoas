@@ -94,6 +94,31 @@ type TranscriptGencodeBasicMetadata implements ValueSetMetadata {
 }
 
 """
+Represents metadata for GENCODE primary transcripts, implementing ValueSetMetadata.
+"""
+type TranscriptGencodePrimaryMetadata implements ValueSetMetadata {
+  """
+  The value of the GENCODE primary metadata.
+  """
+  value: String!
+
+  """
+  The label of the GENCODE primary metadata.
+  """
+  label: String!
+
+  """
+  The definition of the GENCODE primary metadata.
+  """
+  definition: String!
+
+  """
+  A description of the GENCODE primary metadata.
+  """
+  description: String
+}
+
+"""
 Represents metadata for Appris transcripts, implementing ValueSetMetadata.
 """
 type TranscriptApprisMetadata implements ValueSetMetadata {
@@ -221,6 +246,11 @@ type TranscriptMetadata {
   Metadata for Gencode basic transcripts.
   """
   gencode_basic: TranscriptGencodeBasicMetadata
+
+  """
+  Metadata for GENCODE primary transcripts.
+  """
+  gencode_primary: TranscriptGencodePrimaryMetadata
 
   """
   Metadata for the biotype of the transcript.
